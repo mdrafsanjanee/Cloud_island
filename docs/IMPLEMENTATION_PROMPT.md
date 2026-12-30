@@ -423,3 +423,29 @@ When implementation is complete, report:
 8. Confirmation that the in-game simulation never used real AWS credentials or provisioned real AWS resources.
 
 Start by inspecting the repository and running the baseline. Then implement the first complete vertical slice. Do not stop after writing a plan.
+
+
+## 16. Official Amplify Your Ideas competition requirements
+
+The app is being prepared for the AWS Builder Center **Amplify Your Ideas** competition. Follow the official requirements as well as the product specification above:
+
+- The project must be deployed on AWS Amplify using the Amplify Basic/free plan.
+- The live application must be publicly reachable by both the AI scoring system and human judges. Keep guest access available; do not put the core experience behind an authentication wall.
+- The official judging ship gate is pass/fail. A non-live or inaccessible app does not advance.
+- Use the AWS Amplify skill installed in AWS Agent Toolkit to build the application. Installation alone is insufficient: preserve genuine evidence showing the skill being used.
+- The official skill installation command is `aws agent-toolkit add-skill --skill-name aws-amplify`. Restart the coding agent after installation. Current AWS docs list latest AWS CLI v2 and Node.js 24 or later as prerequisites for the workflow.
+- Inspect and preserve the existing `amplify.jsonc`; do not replace it without understanding the configuration.
+- Keep the repository public and retain the MIT licence unless the owner explicitly changes the licensing decision. The rules require a public GitHub repository with an OSI-approved licence.
+- The app must be original and must not have been previously published. Do not rewrite git history, fake development dates, or claim an originality check that was not performed.
+- Do not create a prior public release merely to test the UI. Use local preview or controlled preview deployments as appropriate, and keep submission timing and the rules in view.
+- The deployment must remain available throughout judging. If the project advances to finalist revisions, preserve availability while revising it.
+- Do not put AWS account secrets or credentials into the repository, frontend, screenshots, or logs. Redact sensitive data from genuine Agent Toolkit evidence.
+- Do not claim Amplify is free without checking the current Basic plan allowances and any separately billed AWS services. Record actual cost/usage from the owner's AWS billing records for the article.
+- Do not claim the app is deployed or public until a fresh unauthenticated browser session can reach it.
+
+The submission also requires work outside the codebase: a public video shorter than three minutes and a 500+ word article published on AWS Builder Center. The video must verbally disclose that it was made for the AWS Amplify Your Ideas Competition and its description must begin with `#AWSAmplifyCompetition`. The article must include the build overview/problem, an "aha" moment, a community tip/resource, lessons learned/what would change, the actual running cost, one app category, and links to the live app, public repository, and video.
+
+Official sources:
+- https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules
+- https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html
+- https://aws.amazon.com/amplify/pricing/
