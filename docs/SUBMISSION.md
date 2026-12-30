@@ -222,17 +222,17 @@ Checked on 31 December 2026:
 
 | Requirement | Status | Evidence / remaining action |
 |---|---|---|
-| Public GitHub repository | <badge>Verified</badge> | Repository visibility is public |
-| MIT OSI-approved licence | <badge>Verified</badge> | `LICENSE` is MIT |
-| README | <badge>Present</badge> | Local setup/build/test instructions added; run from clean checkout |
-| `amplify.jsonc` | <badge>Present</badge> | File exists in repository |
-| AWS Amplify skill installed and used | <badge color="warning">Not evidenced here</badge> | Save terminal and agent-use proof |
-| Amplify Basic deployment | <badge color="warning">Not verified</badge> | Deploy and confirm plan |
-| Live public URL / ship gate | <badge color="warning">Not verified</badge> | Add URL and test guest access |
-| Prior-publication check | <badge color="warning">Owner check required</badge> | GitHub chronology checked; external deployment history not accessible here |
-| Demo video | <badge color="warning">Not published</badge> | Record, upload publicly, add disclosure |
-| Builder Center article | <badge color="warning">Not published</badge> | Write 500+ words and include required links/cost |
-| Category tag | <badge color="warning">Not submitted</badge> | Select `#social-good` |
+| Public GitHub repository | **Verified** | Repository visibility is public |
+| MIT OSI-approved licence | **Verified** | `LICENSE` is MIT |
+| README | **Present** | Local setup/build/test instructions added; run from clean checkout |
+| `amplify.jsonc` | **Present** | File exists in repository |
+| AWS Amplify skill installed and used | **Not evidenced here** | Save terminal and agent-use proof |
+| Amplify Basic deployment | **Not verified** | Deploy and confirm plan |
+| Live public URL / ship gate | **Not verified** | Add URL and test guest access |
+| Prior-publication check | **Owner check required** | GitHub chronology checked; external deployment history not accessible here |
+| Demo video | **Not published** | Record, upload publicly, add disclosure |
+| Builder Center article | **Not published** | Write 500+ words and include required links/cost |
+| Category tag | **Not submitted** | Select `#social-good` |
 
 ## Evidence and release checklist
 
