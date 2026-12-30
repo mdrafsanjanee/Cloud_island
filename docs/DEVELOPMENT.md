@@ -151,3 +151,20 @@ A passing unit test suite does not replace browser-level testing. Before a relea
 - [ ] No secrets or real AWS credentials were added.
 - [ ] Simulated actions are visibly distinguished from real AWS operations.
 - [ ] Documentation and screenshots are updated when behaviour changes.
+
+
+## AWS Amplify Agent Toolkit prerequisites
+
+The application itself can be developed locally with the Node.js version listed above. The current AWS Amplify AI-agent deployment guide separately lists **Node.js 24 or later** and the latest AWS CLI v2 as prerequisites for its Agent Toolkit / Amplify workflow.
+
+To prepare the Amplify agent workflow:
+
+```bash
+aws --version
+aws amplifygen3 help
+aws agent-toolkit add-skill --skill-name aws-amplify
+```
+
+Restart the coding agent after installing the skill. Then have the agent inspect the existing `amplify.jsonc`, use the installed Amplify skill, and perform the requested local/deployment workflow. Preserve genuine evidence of installation and actual skill use for the hackathon submission. Never include AWS access keys, secret keys, session tokens, or unredacted account identifiers in screenshots or logs.
+
+Reference: [AWS Amplify — Deploy with AI coding agents](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html).
