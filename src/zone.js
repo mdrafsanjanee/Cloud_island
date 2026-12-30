@@ -2,6 +2,7 @@ import { say, stop } from './audio.js';
 import { scene, mascots } from './scene.js';
 import { shown } from './text.js';
 import { guidedTerminal } from './guide.js';
+import { createCloud, run } from './terminal.js';
 
 export function playZone(app, zone, { mark, home }) {
   story(0);
@@ -71,11 +72,77 @@ export function playZone(app, zone, { mark, home }) {
   }
 
   function win() {
+    const hasChallenges = Array.isArray(zone.challenges) && zone.challenges.length > 0;
     frame(`<svg class="stage" viewBox="0 0 380 240">${mascots[zone.mascot]}<text x="260" y="140" font-size="90" class="pop">${zone.badge}</text></svg>
       <p class="caption">${shown(zone.done)}</p>
-      <div class="row"><button id="again">Play again</button><button id="home2" class="primary">Back to the island</button></div>`);
+      <div class="row">
+        <button id="again">Play again</button>
+        ${hasChallenges ? '<button id="challenge" class="primary">Try a challenge 🔧</button>' : ''}
+        <button id="home2" class="${hasChallenges ? '' : 'primary'}">Back to the island</button>
+      </div>`);
     speak(zone.done);
     app.querySelector('#again').onclick = () => story(0);
     app.querySelector('#home2').onclick = home;
+    if (hasChallenges) {
+      app.querySelector('#challenge').onclick = () => challenge(0);
+    }
+  }
+
+  // Challenge flow: a troubleshooting task the learner types themselves.
+  function challenge(i) {
+    const ch = zone.challenges[i];
+    const cloud = createCloud();
+    let attempts = 0;
+
+    frame(`<h2 class="caption">Challenge: ${shown(ch.say)}</h2>
+      <div class="challenge-scenario">
+        <pre>${shown(ch.scenario)}</pre>
+      </div>
+      <p class="caption" id="ch-hint" hidden>${shown(ch.hint)}</p>
+      <p id="ch-feedback" role="status" aria-live="polite"></p>
+      <div class="term">
+        <pre id="ch-log">Practice terminal. Type your fix below.\n</pre>
+        <form id="ch-cmd"><span>$</span><input id="ch-line" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type your fix command"></form>
+      </div>
+      <div class="row">
+        <button id="ch-hint-btn">💡 Hint</button>
+        <button id="ch-replay">🔁 Hear again</button>
+      </div>`);
+    speak(ch.say);
+
+    const $c = (s) => app.querySelector(s);
+    $c('#ch-hint-btn').onclick = () => { $c('#ch-hint').hidden = false; speak(ch.hint); };
+    $c('#ch-replay').onclick = () => speak(ch.say);
+
+    $c('#ch-cmd').onsubmit = (e) => {
+      e.preventDefault();
+      const typed = $c('#ch-line').value.trim();
+      $c('#ch-line').value = '';
+      if (!typed) return;
+      attempts += 1;
+      const result = run(cloud, typed, zone.id);
+      $c('#ch-log').append(`$ ${typed}\n${result.out}\n`);
+      $c('#ch-log').scrollTop = $c('#ch-log').scrollHeight;
+
+      if (result.event === ch.event) {
+        // Correct — mark progress and show success
+        mark('challenge');
+        $c('#ch-feedback').textContent = `✅ Correct! ${shown(ch.fix ? 'Well done.' : '')}`;
+        speak('Well done! You fixed it.');
+        const isLast = i >= zone.challenges.length - 1;
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'primary';
+        nextBtn.textContent = isLast ? 'Back to the island' : 'Next challenge';
+        nextBtn.onclick = isLast ? home : () => challenge(i + 1);
+        $c('#ch-feedback').append(' ', nextBtn);
+      } else {
+        const msg = result.ok
+          ? 'That ran, but it did not solve the problem. Try again.'
+          : `${result.out} Try again.`;
+        $c('#ch-feedback').textContent = msg;
+        if (attempts >= 2) $c('#ch-hint').hidden = false; // auto-reveal hint after 2 wrong tries
+        speak(result.ok ? 'That ran but did not solve the problem.' : 'Something went wrong. Check the hint.');
+      }
+    };
   }
 }

@@ -41,4 +41,11 @@ export default {
       ],
       after: 'Stopped. Computing charges pause, though its disk can still cost money.' },
   ],
+  challenges: [
+    { id: 'stopped-restart', event: 'stop',
+      say: 'The server ran all night for no reason. Stop it now to save money.',
+      scenario: 'Instance i-0abc0001 is running but not needed.\nStop it without terminating.',
+      hint: 'Use stop-instances, not terminate-instances.',
+      fix: 'aws ec2 stop-instances --instance-ids i-0abc0001' },
+  ],
 };

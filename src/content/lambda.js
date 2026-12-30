@@ -44,4 +44,11 @@ export default {
       ],
       after: 'There is your function. The mill is working.' },
   ],
+  challenges: [
+    { id: 'invoke-test', event: 'invoke',
+      say: 'The function was deployed but never tested. Invoke it now.',
+      scenario: 'Function send-ticket exists but has not been called yet.\nTest it.',
+      hint: 'Use aws lambda invoke with a response file.',
+      fix: 'aws lambda invoke --function-name send-ticket response.json' },
+  ],
 };
