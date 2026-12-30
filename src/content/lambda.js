@@ -1,0 +1,47 @@
+export default {
+  id: 'lambda',
+  title: 'Magic Mill',
+  badge: '✨',
+  mascot: 'wizard',
+  done: 'The mill ran your code only when it was called. You earned the Lambda badge!',
+  story: [
+    { show: 'idle', text: 'The village server waits all night for one ticket order. That is a lot of waiting.' },
+    { show: 'wizard', text: 'Yawn. I am Milo. In my mill, nobody waits around. This magic is called AWS Lambda.' },
+    { show: 'function', text: 'You give Lambda a small piece of code, called a function. AWS looks after the servers for you.' },
+    { show: 'event', text: 'The function runs when something happens, like a new order or an uploaded photo. That is called an event.' },
+    { show: 'many', text: 'If many orders arrive together, Lambda runs more copies, up to the limits of your account.' },
+    { show: 'bill', text: 'You pay for the requests and for the time your code runs, not for waiting.' },
+  ],
+  quiz: [
+    { q: 'What do you give to Lambda?', options: ['A whole computer', 'A function', 'A bucket'], answer: 1, why: 'Lambda runs your function code.' },
+    { q: 'When does a function run?', options: ['When an event calls it', 'Only at midnight', 'All day without stopping'], answer: 0, why: 'Events trigger functions.' },
+    { q: 'What gives a function its permissions?', options: ['A security group', 'The root password', 'An I A M role'], answer: 2, why: 'The function wears a role while it runs.' },
+  ],
+  tasks: [
+    { event: 'create', say: 'Let us teach the mill how to make a ticket. We will create a function.',
+      parts: [
+        ['aws lambda', 'This time the service is Lambda.'],
+        ['create-function', 'This uploads new code as a function.'],
+        ['--function-name send-ticket', 'A clear name, so we know what it does.'],
+        ['--runtime nodejs24.x', 'The language that runs the code. Ours is written in JavaScript for Node.'],
+        ['--handler index.handler', 'Where to start: the part called handler, inside the file called index.'],
+        ['--role arn:aws:iam::123456789012:role/ticket-role', 'The role the function wears. It gets only what making tickets needs.'],
+        ['--zip-file fileb://function.zip', 'The packed code to upload. File b means send the file as it is.'],
+      ],
+      after: 'The function is ready. It costs nothing to run until something calls it.' },
+    { event: 'invoke', say: 'Now let us test it by calling it once, by hand.',
+      parts: [
+        ['aws lambda', 'Ask Lambda.'],
+        ['invoke', 'Invoke means run the function now.'],
+        ['--function-name send-ticket', 'Which function to run.'],
+        ['response.json', 'The file where the answer of the function is saved.'],
+      ],
+      after: 'Status code 200 means the call worked. Testing early saves trouble later.' },
+    { event: 'functions', say: 'Last, let us see which functions our account has.',
+      parts: [
+        ['aws lambda', 'Ask Lambda.'],
+        ['list-functions', 'This only lists. Knowing what you have helps you remove what you do not need.'],
+      ],
+      after: 'There is your function. The mill is working.' },
+  ],
+};

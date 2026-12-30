@@ -1,0 +1,14 @@
+{
+  "name": "cloud-island",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "voices": "node scripts/make-voices.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": { "@aws-amplifygen3/backend-client-js": "^1.0.0" },
+  "devDependencies": { "vite": "^8.4.6" }
+}

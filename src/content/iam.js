@@ -1,0 +1,46 @@
+export default {
+  id: 'iam',
+  title: 'The Gatehouse',
+  badge: '🔑',
+  mascot: 'turtle',
+  done: 'Rina can now view the village files, and nothing more. You earned the I A M badge!',
+  story: [
+    { show: 'problem', text: 'Trouble at the village! Everyone shares one master key, so anyone can open or break anything.' },
+    { show: 'guard', text: "I'm Toru the turtle, keeper of the gate. In AWS, the gatekeeper is called IAM: Identity and Access Management." },
+    { show: 'root', text: 'The first login of an account is the root user. It can do everything, so protect it with multi factor authentication and do not use it daily.' },
+    { show: 'user', text: 'An IAM user is an identity for one person or program. For people in real teams, AWS recommends temporary sign-ins instead.' },
+    { show: 'policy', text: 'A policy is a written rule. It says which actions are allowed or denied, and on what.' },
+    { show: 'least', text: 'Give only the permissions needed for the job, and no more. This is called least privilege.' },
+    { show: 'role', text: 'A role is like a visitor badge. A person or service wears it for a while and gets temporary credentials.' },
+  ],
+  quiz: [
+    { q: 'What should you do with the root user?', options: ['Share it with the team', 'Use it every day', 'Protect it and rarely use it'], answer: 2, why: 'It can do everything, so keep it safe.' },
+    { q: 'A helper only needs to read files. What do you give?', options: ['Read-only access', 'Administrator access', 'The root password'], answer: 0, why: 'Least privilege: only what the job needs.' },
+    { q: 'Which one gives temporary credentials?', options: ['A bucket', 'A role', 'A policy'], answer: 1, why: 'Roles are worn for a while, then expire.' },
+  ],
+  tasks: [
+    { event: 'user', say: 'Rina the librarian needs her own identity, so we can stop sharing the master key.',
+      parts: [
+        ['aws', 'Every command starts with aws.'],
+        ['iam', 'This job is about who is allowed in, so we pick the I A M service.'],
+        ['create-user', 'This action makes a new identity. Each person gets their own, so we know who did what.'],
+        ['--user-name rina', 'A word starting with two dashes is an option. This one says the new user is called rina.'],
+      ],
+      after: 'Rina exists now, but she cannot do anything yet. New users start with no permissions.' },
+    { event: 'attach', say: 'Rina only needs to view files. Let us give her exactly that, and nothing more.',
+      parts: [
+        ['aws iam', 'We are still managing who can do what.'],
+        ['attach-user-policy', 'A policy is a rule. Attaching it gives that rule to a user.'],
+        ['--user-name rina', 'Who gets the rule: rina.'],
+        ['--policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess', 'An A R N is the full address of something in AWS. This one points to a ready made policy that can read S 3 but cannot change or delete.'],
+      ],
+      after: 'No message is normal here. In this tool, silence usually means success.' },
+    { event: 'check', say: 'Silence can be confusing, so let us confirm what Rina is allowed to do.',
+      parts: [
+        ['aws iam', 'Ask the I A M service.'],
+        ['list-attached-user-policies', 'This lists the rules attached to a user. It only reads.'],
+        ['--user-name rina', 'The user we want to inspect.'],
+      ],
+      after: 'Only the read only policy is there. That is least privilege.' },
+  ],
+};

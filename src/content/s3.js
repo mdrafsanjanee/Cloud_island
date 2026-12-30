@@ -1,0 +1,47 @@
+export default {
+  id: 's3',
+  title: 'Pelican Warehouse',
+  badge: '📦',
+  mascot: 'pelican',
+  done: 'You saved the festival photos and earned the S 3 badge!',
+  story: [
+    { show: 'lost', text: "Oh no! The village festival photos are on one old laptop. If it breaks, they're gone!" },
+    { show: 'pelican', text: "Hi, I'm Pip the pelican. I run a warehouse called Amazon S3. It stores files in the cloud." },
+    { show: 'bucket', text: 'First you make a bucket. Think of it as your own labelled storage room. Its name must be unique.' },
+    { show: 'object', text: 'Each file you put inside is called an object. Its name in the bucket is called the key.' },
+    { show: 'lock', text: 'New buckets are private. Only people you allow can open them. Keep it that way unless you truly need to share.' },
+    { show: 'copies', text: 'S3 Standard keeps copies of your data in several separate places, so one broken machine will not lose it.' },
+  ],
+  quiz: [
+    { q: 'What do you create before uploading a file?', options: ['A server', 'A bucket', 'A function'], answer: 1, why: 'Objects live inside buckets.' },
+    { q: 'Who can open a brand new bucket?', options: ['Anyone online', 'Only those you allow', 'Every AWS user'], answer: 1, why: 'New buckets are private.' },
+    { q: 'What is a file stored in S3 called?', options: ['An object', 'An instance', 'A role'], answer: 0, why: 'A file plus its details is an object.' },
+  ],
+  tasks: [
+    { event: 'bucket', say: 'First, we need a room for the photos. In S 3 that room is a bucket. Let us make one.',
+      parts: [
+        ['aws', 'Every command starts with aws. It tells the computer you are talking to Amazon Web Services.'],
+        ['s3', 'Next we name the service. We want storage, so we say S 3.'],
+        ['mb', 'M B is short for make bucket. We need one because files cannot float around without a home.'],
+        ['s3://{name}', 'This is the address of your bucket. s3 colon slash slash means it lives in S 3, then comes the name you chose.'],
+      ],
+      after: 'The reply make bucket means it worked. You now have an empty, private room.' },
+    { event: 'upload', say: 'The room is empty. Let us copy the festival photo into it, so it is safe even if the laptop breaks.',
+      parts: [
+        ['aws', 'Again we start with aws, to call Amazon Web Services.'],
+        ['s3', 'We are still working with storage, so S 3.'],
+        ['cp', 'C P means copy. We copy instead of move, so the original stays on the laptop too.'],
+        ['festival.jpg', 'This is what to copy: the photo file on your computer.'],
+        ['s3://{name}/', 'This is where to put it: inside your bucket. The slash at the end means keep the same file name.'],
+      ],
+      after: 'Upload shows where the file came from and where it went. Your photo is now an object in S 3.' },
+    { event: 'list', say: 'Never just hope it worked. Let us look inside the bucket and check.',
+      parts: [
+        ['aws', 'Call Amazon Web Services.'],
+        ['s3', 'Choose the storage service.'],
+        ['ls', 'L S means list. It only looks, and changes nothing.'],
+        ['s3://{name}', 'Which bucket to look inside: yours.'],
+      ],
+      after: 'There is the festival photo. Checking your work is a good habit.' },
+  ],
+};
