@@ -50,5 +50,5 @@ test('every command the mascot builds really works', async () => {
 });
 
 test('progress from two devices is combined', () => {
-  assert.deepEqual(merge({ s3: { story: true } }, { s3: { quiz: true } }), { s3: { story: true, quiz: true } });
+  assert.deepEqual(merge({ s3: { story: true } }, { s3: { quiz: true } }), { s3: { story: true, quiz: true }, _v: 1 });
 });

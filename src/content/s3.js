@@ -44,4 +44,11 @@ export default {
       ],
       after: 'There is the festival photo. Checking your work is a good habit.' },
   ],
+  challenges: [
+    { id: 'missing-bucket', event: 'bucket',
+      say: 'Oh no! Someone tried to upload to a bucket that does not exist. Create the missing bucket.',
+      scenario: 'You run: aws s3 cp report.txt s3://missing-bucket/\nError: NoSuchBucket',
+      hint: 'Create the bucket first with aws s3 mb.',
+      fix: 'aws s3 mb s3://missing-bucket' },
+  ],
 };

@@ -43,4 +43,11 @@ export default {
       ],
       after: 'Only the read only policy is there. That is least privilege.' },
   ],
+  challenges: [
+    { id: 'admin-refused', event: 'attach',
+      say: 'A new team member asks for AdministratorAccess. What should you give instead?',
+      scenario: 'Request: give full admin access.\nCorrect action: attach read-only policy.',
+      hint: 'Use AmazonS3ReadOnlyAccess, not AdministratorAccess.',
+      fix: 'aws iam attach-user-policy --user-name rina --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess' },
+  ],
 };
