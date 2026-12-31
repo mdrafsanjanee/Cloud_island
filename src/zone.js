@@ -2,7 +2,7 @@ import { say, stop } from './audio.js';
 import { scene, mascots } from './scene.js';
 import { shown } from './text.js';
 import { guidedTerminal } from './guide.js';
-import { createCloud, run } from './terminal.js';
+import { prepare, run } from './terminal.js';
 
 export function playZone(app, zone, { mark, home }) {
   story(0);
@@ -91,7 +91,7 @@ export function playZone(app, zone, { mark, home }) {
   // Challenge flow: a troubleshooting task the learner types themselves.
   function challenge(i) {
     const ch = zone.challenges[i];
-    const cloud = createCloud();
+    const cloud = prepare(ch, zone.id);
     let attempts = 0;
 
     frame(`<h2 class="caption">Challenge: ${shown(ch.say)}</h2>

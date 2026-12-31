@@ -68,7 +68,7 @@ Important current limitation: each guided-terminal session creates its own new s
 
 ### Village Square
 
-`src/finale.js` presents a mock service console and a guided ticket-app scenario. It currently models choices and a simplified order-flow animation. It does not currently deploy the downloaded app, execute a real Lambda function, write to DynamoDB, send an email through SES, or run a load test. The clean-up sequence is also a simplified presentation rather than a complete dependency-aware resource deletion system.
+`src/finale.js` runs a guided ticket-app build on one shared simulation state (`src/sim.js`). Resources created in one service are checked by the others: the test order needs the function, role and table, email needs verified SES addresses, and clean-up respects dependencies. Nothing is sent to AWS; traffic-surge figures are fixed formulas, not a load test.
 
 The downloadable `public/festival-app.zip` is a sample project asset. Its presence should not be presented as proof that the capstone has deployed it.
 

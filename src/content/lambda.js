@@ -46,6 +46,7 @@ export default {
   ],
   challenges: [
     { id: 'invoke-test', event: 'invoke',
+      setup: ['aws lambda create-function --function-name send-ticket --runtime nodejs24.x --handler index.handler --role arn:aws:iam::123456789012:role/ticket-role --zip-file fileb://function.zip'],
       say: 'The function was deployed but never tested. Invoke it now.',
       scenario: 'Function send-ticket exists but has not been called yet.\nTest it.',
       hint: 'Use aws lambda invoke with a response file.',

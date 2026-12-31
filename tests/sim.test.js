@@ -170,3 +170,15 @@ test('advanceAmplifyBuild fails for missing app', () => {
   const r = advanceAmplifyBuild(a, 'no-such-app');
   assert.equal(r.ok, false);
 });
+
+test('the SES sandbox needs sender and recipient verified', () => {
+  const a = createAccount();
+  createRole(a, 'ticket-role', ['DynamoDBWrite', 'SESSend']);
+  createTable(a, 'festival-tickets', 'ticketId');
+  createFunction(a, 'send-ticket', { runtime: 'nodejs24.x', handler: 'index.handler', role: 'ticket-role', zipFile: 'fn.zip' });
+  const sent = () => invokeTicketHandler(a, {}).log.some((line) => line.includes('confirmation email sent'));
+  verifyEmail(a, a.email);
+  assert.equal(sent(), false);
+  verifyEmail(a, 'rina@village.example');
+  assert.equal(sent(), true);
+});

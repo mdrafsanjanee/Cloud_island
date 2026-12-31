@@ -46,6 +46,7 @@ export function playFinale(root, { mark, home }) {
   const setCount = (text) => {
     const el = $('#count');
     if (el) el.textContent = text;
+    root.querySelectorAll('#nav button').forEach((b) => b.toggleAttribute('aria-current', text.endsWith(`-- ${b.dataset.service}`)));
   };
 
   stop();
@@ -243,24 +244,17 @@ export function playFinale(root, { mark, home }) {
 
   function showSES() {
     setCount('Step 6 -- SES');
-    tell('pelican', 'Verify your sender address. New SES accounts are in a sandbox -- they can only email verified addresses.');
-    const sender = account.email;
-    if (account.resources.sesIdentities[sender]) {
-      panel(
-        p(`\u2705 Verified sender: ${sender}`),
-        p('Sandbox restriction: can send to verified addresses only. Request production access before a real event.'),
-        btn('Continue to Amplify ->', showAmplify, 'primary')
-      );
-      return;
-    }
+    const buyer = 'rina@village.example';
+    const addresses = [['sender', account.email], ['test buyer', buyer]];
+    const next = addresses.find(([, address]) => !account.resources.sesIdentities[address]);
+    tell('pelican', next
+      ? 'A new S E S account is in a sandbox. Both the sender and the person receiving must be verified.'
+      : 'Both addresses are verified. To email any villager, you must first ask for production access.');
     panel(
-      p(`Verify sender: ${sender}`),
-      p('SES sandbox: sending to unverified recipients will fail.'),
-      btn('Verify this address', () => {
-        verifyEmail(account, sender);
-        tell('pelican', 'Sender verified. Remember: you still need production access to email anyone in the world.');
-        showSES();
-      }, 'primary')
+      ...addresses.map(([who, address]) => p(`${account.resources.sesIdentities[address] ? '✅' : '⬜'} ${who}: ${address}`)),
+      next
+        ? btn(`Verify the ${next[0]}`, () => { verifyEmail(account, next[1]); showSES(); }, 'primary')
+        : btn('Continue to Amplify ->', showAmplify, 'primary')
     );
   }
 
@@ -348,11 +342,11 @@ export function playFinale(root, { mark, home }) {
     setCount('Festival day: traffic surge');
     tell('robot', 'Five thousand villagers arrive at once. How will you handle it?');
     const scenarios = [
-      { label: 'Single server, low concurrency (bad)', concurrency: 10, dynamoMode: 'provisioned' },
-      { label: 'Lambda auto-scale + DynamoDB on-demand (good)', concurrency: 100, dynamoMode: 'on-demand' },
+      { label: 'Lambda limited to 10 + small fixed database capacity', concurrency: 10, dynamoMode: 'provisioned' },
+      { label: 'Lambda up to 100 + DynamoDB on-demand', concurrency: 100, dynamoMode: 'on-demand' },
     ];
     panel(
-      p('5,000 villagers try to buy tickets at the same time. Choose your setup:'),
+      p('5,000 villagers try to buy tickets at the same time. Choose a setup. The numbers are simulated.'),
       ...scenarios.map(sc => btn(sc.label, () => {
         const result = runTrafficSurge(account, { concurrency: sc.concurrency, dynamoMode: sc.dynamoMode });
         const logDiv = document.createElement('div');
@@ -362,6 +356,7 @@ export function playFinale(root, { mark, home }) {
         panel(
           logDiv,
           p(isGood ? '\u2705 Most orders handled successfully.' : '\u26a0\ufe0f Many orders were dropped.'),
+          btn('Try the other setup', showSurge),
           btn('Continue to Cleanup ->', showCleanup, 'primary')
         );
       }))
@@ -436,7 +431,18 @@ export function playFinale(root, { mark, home }) {
     account = createAccount();
     setupNav(['Billing','S3','IAM','DynamoDB','Lambda','SES','Amplify']);
     tell('turtle', 'The villagers want to book festival tickets online. You will build it step by step. This is a practice environment -- no real AWS account or charges.');
-    showBilling();
+    showSignup();
+  }
+
+  function showSignup() {
+    setCount('Your practice account');
+    $('#nav').hidden = true;
+    const details = document.createElement('dl');
+    for (const [term, value] of [['Account', account.id], ['Email', account.email], ['Password', 'practice-only'], ['Payment', 'Village Coins (pretend)']]) {
+      details.append(Object.assign(document.createElement('dt'), { textContent: term }), Object.assign(document.createElement('dd'), { textContent: value }));
+    }
+    const download = Object.assign(document.createElement('a'), { href: '/festival-app.zip', download: 'festival-app.zip', textContent: '⬇️ Download the app files (zip)' });
+    panel(details, download, btn('Create practice account', () => { $('#nav').hidden = false; showBilling(); }, 'primary'));
   }
   start();
 }
