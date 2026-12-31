@@ -36,21 +36,9 @@ select { font:inherit; max-width:11rem; border:3px solid var(--ink); border-radi
 .term { margin-top:1rem; }
 .term pre { height:120px; }
 [hidden] { display:none !important; }
-.console { display:grid; grid-template-columns:9rem 1fr; gap:.8rem; margin-top:1rem; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:.8rem; }
-.console nav, .console section { display:flex; flex-direction:column; gap:.6rem; min-width:0; }
-.glow { background:var(--sun); animation:glow 1s ease-in-out infinite alternate; }
 .wrong { background:#ffb3a7; }
-.console dl { display:grid; grid-template-columns:auto 1fr; gap:.3rem 1rem; text-align:left; margin:0; }
-.console dd { margin:0; overflow-wrap:anywhere; }
-.built { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; padding:0; list-style:none; }
-.built li { background:var(--grass); border:3px solid var(--ink); border-radius:12px; padding:.2rem .6rem; }
 .flow { list-style:none; padding:0; margin:0; display:grid; gap:.4rem; }
 .flow li { border:3px solid var(--ink); border-radius:12px; padding:.3rem; }
-.flow.run li { animation:light .4s forwards; }
-.mail { background:#fff4d6; border-radius:12px; padding:.7rem; }
-@keyframes glow { to { box-shadow:0 0 0 6px #ffd23f; } }
-@keyframes light { to { background:var(--grass); } }
-@media (max-width:560px) { .console { grid-template-columns:1fr; } .console nav { flex-direction:row; flex-wrap:wrap; justify-content:center; } }
 
 /* Accessibility */
 button:focus-visible,
@@ -85,3 +73,17 @@ button:focus-visible,
   margin-bottom: 1rem;
   border: 1px solid #ffc107;
 }
+
+/* Village Square */
+#nav { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:1rem 0; }
+#nav[hidden] { display:none; }
+#nav [aria-current] { background:var(--sun); font-weight:800; }
+#panel { display:flex; flex-direction:column; gap:.6rem; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:1rem; }
+#panel p, #panel dl, #panel ul { margin:0; }
+#panel dl { display:grid; grid-template-columns:auto 1fr; gap:.3rem 1rem; text-align:left; }
+#panel dd { margin:0; overflow-wrap:anywhere; }
+#panel ul { list-style:none; padding:0; display:grid; gap:.5rem; overflow-wrap:anywhere; }
+#panel li button { margin-left:.5rem; }
+.flow li { transition:background .3s; }
+.flow li.done { background:var(--grass); }
+.flow li.error { background:#ffb3a7; }

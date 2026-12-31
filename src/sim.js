@@ -152,9 +152,11 @@ export function invokeTicketHandler(account, orderData = {}) {
   addEvent(account, 'dynamodb:PutItem', `festival-tickets ticketId=${ticketId}`);
 
   if (hasSES) {
-    const sender = account.resources.sesIdentities[account.email];
-    if (!sender?.verified) {
+    const identities = account.resources.sesIdentities;
+    if (!identities[account.email]?.verified) {
       log.push('⚠️ SES: sender not verified. Email skipped (sandbox restriction).');
+    } else if (!identities[item.email]?.verified) {
+      log.push('⚠️ SES: recipient not verified. Email skipped (sandbox restriction).');
     } else {
       log.push(`✅ SES: confirmation email sent to ${item.email}`);
       addEvent(account, 'ses:SendEmail', `to=${item.email} ticketId=${ticketId}`);

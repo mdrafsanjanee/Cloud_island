@@ -91,6 +91,12 @@ const HELP = {
   ec2: 'Try: aws ec2 run-instances, describe-instances, stop-instances, start-instances, terminate-instances',
 };
 
+export function prepare(challenge, zone) {
+  const cloud = createCloud();
+  for (const line of challenge.setup ?? []) run(cloud, line, zone);
+  return cloud;
+}
+
 export function run(cloud, line, zone = 's3') {
   const [tool, service, cmd, ...args] = line.trim().split(/\s+/);
   if (tool === 'ls' && !service) return done(cloud.files.join('  '));

@@ -24,14 +24,15 @@ Each of the four learning zones follows a story → quiz → guided command exer
 - Original SVG mascot and scene artwork.
 - Four narrated service lessons with quizzes.
 - Step-by-step command construction and a local AWS CLI-style simulator for S3, IAM, EC2, and Lambda.
-- A Village Square capstone with a mock service console, architecture/order-flow presentation, traffic-surge decision, and simplified cleanup sequence.
+- A stateful Village Square capstone: practice account, budget, S3, IAM, DynamoDB, Lambda, SES and Amplify, a ticket test, a traffic surge and dependency-aware clean-up.
+- A troubleshooting challenge in each learning zone.
 - Local browser progress storage, with optional Amplify-backed account and progress sync when configured.
 - Optional Amazon Polly voice asset generation, with browser speech synthesis as a fallback.
 - Node.js unit tests for selected content, terminal behaviour, guided commands, and progress merging.
 
 ### Important simulation boundary
 
-The terminal and Village Square console are **practice simulations**. They do not connect to a learner's AWS account and do not create, modify, or delete real AWS resources. The capstone currently presents a simplified guided scenario; it does not yet deploy the sample ZIP, execute a real Lambda function, write to DynamoDB, send SES email, or run a real load test. See [Architecture](docs/ARCHITECTURE.md) for the current boundaries and [Roadmap](docs/ROADMAP.md) for planned improvements.
+The terminal and Village Square console are **practice simulations**. They do not connect to a learner's AWS account and do not create, modify, or delete real AWS resources. Orders, emails, traffic numbers and costs are simulated in the browser; the sample ZIP is never deployed or executed. See [Architecture](docs/ARCHITECTURE.md).
 
 Never enter real AWS credentials, payment-card details, or production passwords into the game.
 
@@ -104,7 +105,6 @@ When both are available, the application can offer email/password sign-in and sy
 - [Architecture and system boundaries](docs/ARCHITECTURE.md)
 - [Development and contribution guide](docs/DEVELOPMENT.md)
 - [Product roadmap](docs/ROADMAP.md)
-- [Kira implementation brief](docs/IMPLEMENTATION_PROMPT.md)
 - [Hackathon submission checklist](docs/SUBMISSION.md)
 
 ## Project structure

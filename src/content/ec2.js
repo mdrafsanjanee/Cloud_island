@@ -43,6 +43,7 @@ export default {
   ],
   challenges: [
     { id: 'stopped-restart', event: 'stop',
+      setup: ['aws ec2 run-instances --image-id ami-village --instance-type t3.micro'],
       say: 'The server ran all night for no reason. Stop it now to save money.',
       scenario: 'Instance i-0abc0001 is running but not needed.\nStop it without terminating.',
       hint: 'Use stop-instances, not terminate-instances.',

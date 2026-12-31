@@ -45,6 +45,7 @@ export default {
   ],
   challenges: [
     { id: 'admin-refused', event: 'attach',
+      setup: ['aws iam create-user --user-name rina'],
       say: 'A new team member asks for AdministratorAccess. What should you give instead?',
       scenario: 'Request: give full admin access.\nCorrect action: attach read-only policy.',
       hint: 'Use AmazonS3ReadOnlyAccess, not AdministratorAccess.',
