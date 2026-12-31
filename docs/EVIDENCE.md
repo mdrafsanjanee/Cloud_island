@@ -29,6 +29,12 @@ Output recorded in the "Deployment" section below.
 
 Captured on 31 December 2026 during the fixes run.
 
+**The aws-amplify skill in Kiro**
+
+The Skills page lists Aws Amplify and shows it delivered twice in the last 30 days.
+
+![Kiro Skills page showing the Aws Amplify skill, delivered twice](proof/skill-installed.png)
+
 **1. Kiro loading the aws-amplify skill**
 
 ![Kiro reading the AWS Amplify skill before changing the code](proof/skill-used.png)
