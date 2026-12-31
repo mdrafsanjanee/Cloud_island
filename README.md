@@ -140,6 +140,9 @@ When both are available, the application can offer email/password sign-in and sy
 
 ## Contributing
 
+Current Contributor: 
+[Md. Rafsan Janee](https://github.com/mdrafsanjanee)
+
 Start with the [Development Guide](docs/DEVELOPMENT.md). Before submitting a change, run:
 
 ```bash
