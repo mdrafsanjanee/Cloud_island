@@ -106,6 +106,7 @@ When both are available, the application can offer email/password sign-in and sy
 - [Development and contribution guide](docs/DEVELOPMENT.md)
 - [Product roadmap](docs/ROADMAP.md)
 - [Hackathon submission checklist](docs/SUBMISSION.md)
+- [Evidence of AWS Amplify skill use](docs/EVIDENCE.md)
 
 ## Project structure
 

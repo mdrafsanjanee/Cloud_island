@@ -25,6 +25,22 @@ aws amplifygen3 deploy -e preview
 
 Output recorded in the "Deployment" section below.
 
+## Screenshots
+
+Captured on 31 December 2026 during the fixes run.
+
+**1. Kiro loading the aws-amplify skill**
+
+![Kiro reading the AWS Amplify skill before changing the code](proof/skill-used.png)
+
+**2. Kiro's report: preview URL, branch, commit and fixes**
+
+![Kiro's report of the fixes and preview deployment](proof/kiro-report.png)
+
+**3. Amplify preview deployment marked Ready on pull request 2**
+
+![Pull request 2 with the Amplify preview deployment marked Ready](proof/deployed.png)
+
 ## Bugs fixed
 
 | # | Bug | Fix location |
