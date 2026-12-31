@@ -1,4 +1,6 @@
-# Cloud Island ☁️
+<img src="public/logo.png" alt="Cloud Island logo" width="96">
+
+# Cloud Island
 
 **Learn AWS by helping a village move to the cloud.**
 
