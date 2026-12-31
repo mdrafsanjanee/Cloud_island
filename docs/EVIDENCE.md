@@ -76,8 +76,15 @@ Environment: **preview** (not production).
 aws amplifygen3 deploy -e preview
 ```
 
-URL is taken from CLI output (not from a template), per skill Critical Rule 5.
-See the section below for the actual URL returned.
+URL taken from CLI output per skill Critical Rule 5:
+`https://preview-terb--cloud-island.amplify.app`
+
+DeploymentID: `5bknu3b4cs`
+Monitor: https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/cloud-island/deployments/preview/5bknu3b4cs
+
+CLI confirmed: "Deployment succeeded! (29s)" and URL answers 200.
+One warning: RLS lint skipped (no psql binary on this machine).
+Run `aws amplifygen3 db lint --env preview` to check row-level security.
 
 No production deploy was run. No `deploy -e production` was issued.
 No IAM resources, DSQL clusters or Web ACLs were created or modified.
