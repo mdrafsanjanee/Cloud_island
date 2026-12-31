@@ -29,6 +29,10 @@ Output recorded in the "Deployment" section below.
 
 Captured on 31 December 2026 during the fixes run.
 
+**Installation through the AWS Agent Toolkit**
+
+![Terminal showing aws agent-toolkit add-skill installing aws-amplify v3 to Kiro](proof/toolkit-install.png)
+
 **The aws-amplify skill in Kiro**
 
 The Skills page lists Aws Amplify and shows it delivered twice in the last 30 days.
